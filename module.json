@@ -27,6 +27,7 @@
       "module": { "label": "Public Transport", "labelKey": "module", "icon": "train-front" },
       "widgets": [{ "id": "departures", "label": "Departures" }]
     },
+    "api": { "prefix": "/api/extensions/public-transport" },
     "widgets": [
       {
         "id": "departures",

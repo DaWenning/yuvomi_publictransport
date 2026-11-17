@@ -1,9 +1,6 @@
 import { t } from '/i18n.js';
 import { esc } from '/utils/html.js';
 import {
-  renderPageHeader, renderPageTitle, renderPageBody, renderPageSection,
-} from '/utils/page-layout.js';
-import {
   loadFavorites, addFavorite, removeFavorite, searchStops, fetchDepartures, formatClock,
 } from './lib/transport.js';
 
@@ -21,11 +18,16 @@ export async function render(container, context) {
   let boardAbort = null;
 
   container.replaceChildren();
-  container.insertAdjacentHTML('beforeend', renderPageHeader({
-    title: renderPageTitle(tt('module')),
-  }) + renderPageBody({
-    content: renderPageSection({ content: '<div id="pt-root" class="pt-root"></div>' }),
-  }));
+  container.insertAdjacentHTML('beforeend', `
+    <div class="page-toolbar page-toolbar--narrow">
+      <h1 class="page-toolbar__title">${esc(tt('module'))}</h1>
+    </div>
+    <div class="app-page__body">
+      <section class="page-section page-measure">
+        <div id="pt-root" class="pt-root"></div>
+      </section>
+    </div>
+  `);
 
   const root = container.querySelector('#pt-root');
   if (!root) return;
